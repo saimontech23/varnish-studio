@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VARNISH // AUTO STUDIO — ателье детейлинга в Москве</title>
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Cormorant+Garamond:ital,wght@1,700&family=Manrope:wght@500;600;700&family=Montserrat:wght@800;900&display=swap" rel="stylesheet">
+<style>
+:root{--gold:linear-gradient(135deg,#F3E3C3 0%,#C5A368 100%);--a:#E2C99B;--t:.45s cubic-bezier(.22,1,.36,1)}
+body{background:#0A0A0C;color:#B5B3AE;font:500 16px/1.65 Manrope,sans-serif;overflow-x:hidden}
+h1,h2,h3{color:#F5F2EC;font-family:Montserrat,sans-serif;font-weight:800;line-height:1.1;overflow-wrap:break-word}
+h2{font-size:clamp(2.2rem,4vw,3.6rem);line-height:1.05;text-transform:uppercase;letter-spacing:-.025em;margin-bottom:32px;position:relative;z-index:10}
+h3{font-size:1.05rem}
+em{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:700;text-transform:none;letter-spacing:0;font-size:1.2em;color:#E2C99B}
+.brand{font-family:Cinzel,serif;font-weight:700}
+.num{font-family:Manrope,sans-serif;font-weight:700;font-size:clamp(1.5rem,2.2vw,2.1rem);line-height:1.2;color:#E2C99B}
+.wrap{max-width:1380px;width:92%;margin:0 auto}
+section{position:relative;overflow:hidden}
+.pad{padding-top:72px;padding-bottom:72px}
+.card{background:#131317 repeating-linear-gradient(90deg,#ffffff05 0 1px,transparent 1px 4px);border:1px solid rgba(226,201,155,.16);border-radius:18px;padding:26px;transition:box-shadow var(--t),border-color var(--t)}
+.card:hover{border-color:rgba(226,201,155,.42);box-shadow:0 0 40px rgba(226,201,155,.1)}
+.btn,.chip{border-radius:10px;font-weight:700;cursor:pointer;transition:background-color var(--t),color var(--t),border-color var(--t),box-shadow var(--t),transform var(--t)}
+.btn{display:inline-block;background:var(--gold);color:#0A0A0C;padding:14px 26px}
+.btn:hover{box-shadow:0 0 32px rgba(226,201,155,.45);transform:translateY(-2px)}
+.chip{background-color:#131317;border:1px solid rgba(226,201,155,.2);padding:11px 15px;color:#F5F2EC}
+.chip:hover{border-color:#E2C99B;box-shadow:0 0 22px rgba(226,201,155,.25)}
+.chip.on{background-color:#E2C99B;color:#0A0A0C;border-color:#E2C99B}
+.chip.on *{color:#0A0A0C}
+#nav a{padding:6px 0 10px;transition:color var(--t)}
+#nav a:hover{color:#E2C99B}
+#bar{position:absolute;bottom:0;left:0;width:0;height:2px;background:var(--gold);opacity:0;transition:all var(--t);pointer-events:none}
+.fill{position:absolute;top:0;left:0;width:100%;height:100%}
+
+/* Жёсткая высота визуальных блоков: не зависит от текста рядом */
+.compare,.studio{position:relative;width:100%;height:520px;min-height:520px;max-height:520px;flex-shrink:0;overflow:hidden;border-radius:18px;border:1px solid rgba(226,201,155,.2);background:#101014}
+@media(max-width:767px){.compare,.studio{height:360px;min-height:360px;max-height:360px}}
+/* Текстовые блоки не сжимаются при смене содержимого */
+.info{min-height:280px}
+#step{min-height:460px}
+#wearBox{min-height:110px}
+#stepText{min-height:6.6em}
+#mat,#warr{display:block;min-height:3.3em}
+#config{min-height:4.95em}
+#sumText{min-height:8.25em}
+
+.compare canvas{object-fit:cover}
+.tag{position:absolute;top:14px;background:#000c;border-radius:99px;padding:5px 12px;color:#fff;font-size:13px;pointer-events:none}
+.field{width:100%;background:#0A0A0C;border:1px solid rgba(226,201,155,.24);border-radius:10px;padding:15px;color:#fff;transition:border-color var(--t)}
+.field:focus{border-color:#E2C99B}
+.msg{position:absolute;top:45%;left:5%;right:5%;text-align:center;color:#fff;background:#000c;border-radius:10px;padding:10px;z-index:5}
+.gold{-webkit-appearance:none;appearance:none;width:100%;height:4px;border-radius:9px;background:#ffffff22}
+.gold::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:var(--gold);box-shadow:0 0 16px #E2C99B88;cursor:pointer}
+.gold::-moz-range-thumb{width:22px;height:22px;border:0;border-radius:50%;background:var(--a)}
+input[type=checkbox]{accent-color:var(--a)}
+:focus-visible{outline:2px solid #E2C99B;outline-offset:3px}
+    section h2 {
+  font-size: clamp(2.4rem, 4.5vw, 3.8rem) !important;
+  line-height: 1.05 !important;
+  margin-bottom: 28px !important;
+}
+
+</style>
+</head>
+<body>
+<header id="top" class="fixed top-0 inset-x-0 z-50 border-b border-[#E2C99B]/15" style="background:rgba(10,10,12,.86);backdrop-filter:blur(16px)">
+ <div class="wrap flex flex-wrap items-center justify-between gap-x-4 py-3">
+  <a href="#hero" class="brand text-white tracking-widest">VARNISH <span class="text-[#E2C99B]">//</span> STUDIO</a>
+  <a href="#book" class="btn lg:order-3 !py-2 text-sm">Забронировать бокс</a>
+  <nav id="nav" class="relative flex gap-8 w-full lg:w-auto overflow-x-auto whitespace-nowrap text-white text-[15px] mt-1 lg:mt-0">
+   <a href="#hero">Мойка</a><a href="#polish">Полировка</a><a href="#studio">Оклейка</a><a href="#steps">Протокол</a><a href="#plans">Цены</a><span id="bar"></span>
+  </nav>
+ </div>
+</header>
+
+<section id="hero" style="height:100vh;min-height:680px;background:#101014">
+ <div id="heroView" class="fill"></div>
+ <canvas id="spray" class="fill pointer-events-none"></canvas>
+ <div class="fill pointer-events-none" style="background:linear-gradient(to top,#0A0A0Cf2,#0A0A0C99 24%,transparent 46%)"></div>
+ <div class="absolute top-32 lg:top-20 inset-x-0 text-center px-4"><span id="stage" class="inline-block bg-black/85 text-[#E2C99B] border border-[#E2C99B]/25 rounded-full px-5 py-2 text-sm font-semibold">Смыто 0%</span></div>
+ <div class="wrap absolute inset-x-0 bottom-7">
+  <h1 class="brand" style="font-size:clamp(3.2rem,9vw,8rem);line-height:1">VARNISH</h1>
+  <p class="text-white mt-2 text-lg">Пена, вода, лак. <em>Крутите колесо.</em></p>
+  <div class="flex flex-wrap gap-3 mt-4"><button id="demo" class="btn">Показать мойку</button><a href="#plans" class="chip">Рассчитать стоимость</a></div>
+ </div>
+</section>
+
+<section id="polish" class="pad">
+ <div class="wrap">
+  <h2>Мы не прячем дефекты.<br>Мы их <em>убираем.</em></h2>
+  <div class="grid lg:grid-cols-2 gap-6 items-start">
+   <div class="min-w-0 rv">
+    <div class="compare select-none">
+     <canvas id="after" class="fill" width="1100" height="900"></canvas>
+     <canvas id="before" class="fill" width="1100" height="900" style="clip-path:inset(0 50% 0 0)"></canvas>
+     <span class="tag left-3">До</span><span class="tag right-3">После</span>
+     <div id="line" class="absolute inset-y-0 w-px bg-[#E2C99B]" style="left:50%"><span id="knob" class="absolute top-1/2 -left-7 -mt-7 w-14 h-14 rounded-full text-black grid place-items-center font-bold" style="background:var(--gold)">&lt;&gt;</span></div>
+     <input id="compare" type="range" value="50" aria-label="До и после" class="fill opacity-0 cursor-ew-resize" style="touch-action:pan-y">
+    </div>
+   </div>
+   <div class="grid gap-4">
+    <div class="card info rv">
+     <h3 class="mb-3">Пробег вашей машины</h3>
+     <div id="miles" class="flex flex-wrap gap-2 mb-3"></div>
+     <div id="wearBox"><div class="num" id="wear"></div><p id="advice" class="text-white" aria-live="polite"></p></div>
+    </div>
+    <div class="card rv">
+     <h3 class="mb-3">Замер лака, пример</h3>
+     <table class="w-full text-left">
+      <tr class="text-[#E2C99B]"><th>Панель</th><th>До</th><th>После</th></tr>
+      <tr><td>Капот</td><td>142 мкм</td><td>139 мкм</td></tr>
+      <tr><td>Крыша</td><td>138 мкм</td><td>135 мкм</td></tr>
+      <tr><td>Дверь</td><td>145 мкм</td><td>142 мкм</td></tr>
+      <tr><td>Крыло</td><td>136 мкм</td><td>133 мкм</td></tr>
+     </table>
+     <p class="mt-3">Снимаем до 4 мкм. Глубокую царапину в ноль не выведем и скажем об этом на приёмке.</p>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="studio" class="pad">
+ <div class="wrap">
+  <h2>SEE IT BEFORE YOU <em>tint it</em></h2>
+  <div class="grid lg:grid-cols-[1fr_420px] gap-6 items-start">
+   <div class="min-w-0 grid gap-4">
+    <div id="studioView" class="studio cursor-grab"></div>
+    <div class="card">
+     <label class="block text-white">Тонировка: <b id="tintName" class="text-[#E2C99B]"></b><input id="tint" type="range" min="0" max="3" step="0.01" value="0" class="gold my-4"></label>
+     <div id="tints" class="grid grid-cols-4 gap-2 text-sm"></div>
+     <p class="text-xs mt-2">По ГОСТ: лобовое от 75%, передние боковые от 70%.</p>
+    </div>
+   </div>
+   <aside class="card info">
+    <h3 class="mb-3">Цвет полиуретана</h3>
+    <div id="colors" class="grid grid-cols-2 gap-2 text-sm"></div>
+    <div class="flex flex-wrap gap-6 mt-4 text-white"><label><input type="checkbox" id="chrome"> Антихром</label><label><input type="checkbox" id="ceramic"> Керамика 9H</label></div>
+    <div id="quote" class="border-t border-[#E2C99B]/15 mt-5 pt-4"><p id="config" class="text-white text-sm"></p><div id="total" class="num my-2" aria-live="polite"></div></div>
+    <p class="text-sm mb-4">SunTek PPF, 200 мкм · 4–5 дней · 5 лет по договору</p>
+    <button id="reserve" class="btn w-full">Забронировать этот цвет</button>
+   </aside>
+  </div>
+ </div>
+</section>
+
+<section id="steps" class="pad">
+ <div class="wrap">
+  <h2>Протокол <em>01–04</em></h2>
+  <div class="grid lg:grid-cols-2 gap-6 items-start">
+   <div id="tabs" class="grid gap-3"></div>
+   <div id="step" class="card info flex flex-col gap-4 justify-between">
+    <div id="bignum" class="num" style="font-size:clamp(4rem,8vw,7rem)"></div>
+    <div><h3 id="stepTitle" class="mb-2 !text-2xl"></h3><p id="stepText"></p></div>
+    <div class="grid sm:grid-cols-2 gap-4 border-t border-[#E2C99B]/15 pt-4"><p><b class="block text-white">На столе</b><span id="mat"></span></p><p><b class="block text-white">Вы получаете</b><span id="warr"></span></p></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="plans" class="pad">
+ <div class="wrap">
+  <h2>Цены <em>без звёздочек</em></h2>
+  <div id="planList" class="grid lg:grid-cols-3 gap-6"></div>
+  <div class="grid md:grid-cols-3 gap-6 mt-6">
+   <div class="card rv"><div class="num">+22°C</div><p>Держим в боксе круглый год. HEPA-фильтр забирает пыль до того, как она ляжет под плёнку.</p></div>
+   <div class="card rv"><div class="num">4 часа</div><p>Керамика Gyeon стоит под ИК-лампами. Мокрой машину не отдаём.</p></div>
+   <div class="card rv"><div class="num">5 лет</div><p>На SunTek PPF, в договоре: пожелтение, трещины, отслоение. ДТП и жёсткие щётки не покрываем.</p></div>
+  </div>
+ </div>
+</section>
+
+<section id="book" class="pad">
+ <div class="wrap">
+  <h2>BOOK THE <em>bay.</em></h2>
+  <form id="form" class="grid lg:grid-cols-[1fr_420px] gap-6 items-start">
+   <div class="card grid gap-6 min-w-0">
+    <div><h3 class="mb-3">Кузов</h3><div id="classes" class="grid sm:grid-cols-3 gap-3"></div></div>
+    <div><h3 class="mb-3">Работа</h3><div id="services" class="grid sm:grid-cols-2 gap-3"></div></div>
+    <div><h3 class="mb-3">День</h3><div id="dates" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div></div>
+    <div><h3 class="mb-3">Заезд</h3><div id="times" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div></div>
+   </div>
+   <aside class="card info flex flex-col gap-4">
+    <h3>Ваш бокс</h3>
+    <div id="sum" aria-live="polite"><p id="sumText" class="text-white whitespace-pre-line"></p><div id="sumPrice" class="num mt-4"></div><p id="sumTime"></p></div>
+    <input id="fName" class="field" placeholder="Имя" aria-label="Имя" required>
+    <input id="fPhone" class="field" type="tel" placeholder="+7 900 000-00-00" aria-label="Телефон" pattern="[0-9+() \-]{10,}" required>
+    <button id="send" class="btn w-full">Забронировать бокс</button>
+   </aside>
+  </form>
+  <p class="mt-8 text-sm">3D-модель Ferrari 458: vicent091036, из примеров three.js.</p>
+ </div>
+</section>
+
+<dialog id="modal" class="card text-white w-[92%] max-w-md backdrop:bg-black/85">
+ <p class="brand text-center tracking-widest text-[#E2C99B]">VARNISH // ТАЛОН</p>
+ <div id="ticketNo" class="num text-center my-2"></div>
+ <p id="ticket" class="whitespace-pre-line border-y border-dashed border-[#E2C99B]/40 py-4"></p>
+ <p id="status" class="text-sm my-4 text-center"></p>
+ <form method="dialog" class="text-center"><button class="btn">Закрыть</button></form>
+</dialog>
+
+<script>
+const $=id=>document.getElementById(id);
+const rnd=(a,b)=>a+Math.random()*(b-a);
+const safe=fn=>{try{fn()}catch(e){console.error(e)}};
+const rub=n=>n.toLocaleString('ru-RU')+' ₽';
+/* Адрес вашего обработчика заявок. Пока пусто, заявка никуда не уходит */
+const SEND_URL='';
+const COLORS=[['Чёрный мат','#101113',.5,.45,.01],['Красный глянец','#7d0613',.6,.28,1],['Nardo Grey','#7d8184',.1,.32,1],['Шампань','#b59a68',.85,.3,1],['Полночный синий','#0b1d5c',.85,.26,1],['Бронза сатин','#8a5a2b',.9,.45,.3]];
+const TINTS=[['Без плёнки',.22,'#6f8794',0,100],['35%',.48,'#26333b',7000,35],['15%',.72,'#10161b',8000,15],['5%',.95,'#020304',9000,5]];
+window.app={prog:0,color:1,tint:0};
+
+function chips(box,names,pick){$(box).innerHTML='';names.forEach((n,i)=>{const b=document.createElement('button');b.type='button';b.className='chip';b.innerHTML=n;b.onclick=()=>pick(i);$(box).append(b)})}
+function mark(box,i){[...$(box).children].forEach((b,j)=>{b.classList.toggle('on',i===j);b.setAttribute('aria-pressed',i===j)})}
+function appear(t){if(!window.gsap)return;gsap.killTweensOf(t);gsap.fromTo(t,{opacity:0,y:12},{opacity:1,y:0,duration:.55,ease:'power3.out',clearProps:'transform'})}
+const scroller={y:0};
+function scrollTween(to,duration,ease){
+ if(!window.gsap){scrollTo(0,to);return}
+ gsap.killTweensOf(scroller);scroller.y=scrollY;
+ gsap.to(scroller,{y:to,duration,ease,onUpdate:()=>scrollTo(0,scroller.y)});
+}
+const go=el=>scrollTween(el.id==='hero'?0:Math.max(0,el.getBoundingClientRect().top+scrollY-$('top').offsetHeight),1.5,'power3.inOut');
+['wheel','touchstart','keydown'].forEach(e=>addEventListener(e,()=>window.gsap&&gsap.killTweensOf(scroller),{passive:true}));
+document.addEventListener('click',e=>{
+ const a=e.target.closest('a[href^="#"]');if(!a)return;
+ const el=$(a.hash.slice(1));if(!el)return;
+ e.preventDefault();go(el);
+});
+
+safe(()=>{
+ const links=[...document.querySelectorAll('#nav a')],bar=$('bar');let active=null,hover=null;
+ const draw=()=>{const a=hover||active;bar.style.opacity=a?1:0;if(a){bar.style.width=a.offsetWidth+'px';bar.style.left=a.offsetLeft+'px'}};
+ const spy=()=>{
+  const passed=el=>el.getBoundingClientRect().top<=innerHeight*.4;
+  active=null;links.forEach(a=>{if(passed($(a.hash.slice(1))))active=a});
+  if(passed($('book')))active=null;
+  draw();
+ };
+ links.forEach(a=>{a.onpointerenter=a.onfocus=()=>{hover=a;draw()};a.onpointerleave=a.onblur=()=>{hover=null;draw()}});
+ addEventListener('scroll',spy,{passive:true});addEventListener('resize',spy);document.fonts.ready.then(spy);spy();
+});
+
+safe(()=>{
+ const hood=(id,bad)=>{
+  const c=$(id).getContext('2d');
+  let g=c.createLinearGradient(0,0,450,900);
+  [[0,'#454a57'],[.35,'#0c0d12'],[.7,'#020203'],[1,'#221d12']].forEach(s=>g.addColorStop(...s));
+  c.fillStyle=g;c.fillRect(0,0,1100,900);
+  c.strokeStyle='#E2C99B55';c.lineWidth=4;c.beginPath();c.moveTo(-20,760);c.bezierCurveTo(300,520,700,470,1120,520);c.stroke();
+  c.fillStyle=bad?'#f4faff44':'#f4faff';c.filter=bad?'blur(14px)':'blur(1px)';
+  [[170,130],[470,110],[770,95]].forEach(([x,y])=>{c.beginPath();c.moveTo(x,y);c.lineTo(x+210,y);c.lineTo(x+170,y+80);c.lineTo(x-40,y+80);c.fill()});
+  c.filter='none';
+  if(!bad)return;
+  g=c.createRadialGradient(330,420,0,330,420,420);g.addColorStop(0,'#ffffffaa');g.addColorStop(1,'#ffffff14');c.fillStyle=g;c.fillRect(0,0,1100,900);
+  for(let i=0;i<3400;i++){
+   const r=rnd(8,520),a=rnd(0,6.28);c.strokeStyle=`rgba(255,255,255,${Math.max(.07,.75-r/650)})`;c.lineWidth=.9;
+   c.beginPath();c.arc(330+rnd(-30,30),420+rnd(-30,30),r,a,a+rnd(8,40)/r);c.stroke();
+  }
+ };
+ hood('after');hood('before',true);
+ $('compare').oninput=e=>{const v=e.target.value;$('before').style.clipPath=`inset(0 ${100-v}% 0 0)`;$('line').style.left=v+'%'};
+ const spring=s=>window.gsap&&gsap.to('#knob',{scale:s,duration:.8,ease:'elastic.out(1,.4)',overwrite:true});
+ [['pointerenter',1.15],['pointerdown',1.3],['pointerup',1.15],['pointerleave',1],['pointercancel',1]].forEach(([e,s])=>$('compare').addEventListener(e,()=>spring(s)));
+});
+
+safe(()=>{
+ const WEAR=[['Один проход','Убираем паутинку и возвращаем блеск. 1 день.'],['Два прохода','Абразив, затем финиш. 2 дня.'],['Восстановление','Сначала замер, потом план по каждой панели. От 3 дней.']];
+ const miles=i=>{mark('miles',i);[$('wear').textContent,$('advice').textContent]=WEAR[i];appear($('wearBox'))};
+ chips('miles',['до 30 тыс.','30–80 тыс.','80 тыс. +'],miles);miles(0);
+});
+
+/* Конфигуратор */
+const studioSum=()=>290000+TINTS[Math.round(app.tint)][3]+($('chrome').checked?18000:0)+($('ceramic').checked?25000:0);
+const studioName=()=>`${COLORS[app.color][0]}, тонировка ${TINTS[Math.round(app.tint)][0].toLowerCase()}${$('chrome').checked?', антихром':''}${$('ceramic').checked?', керамика':''}`;
+function summary(){$('total').textContent=rub(studioSum());$('config').textContent=studioName();mark('tints',Math.round(app.tint))}
+function paintTint(){
+ const i=Math.floor(app.tint),j=Math.min(3,i+1),light=Math.round(TINTS[i][4]+(TINTS[j][4]-TINTS[i][4])*(app.tint-i));
+ $('tintName').textContent=light>=99?'без плёнки':`пропускает ${light}% света`;
+ $('tint').value=app.tint;app.applyTint?.();summary();
+}
+function update(){mark('colors',app.color);summary();app.apply?.();appear($('quote'))}
+safe(()=>{
+ const glide=v=>window.gsap?gsap.to(app,{tint:v,duration:.7,ease:'power2.out',overwrite:true,onUpdate:paintTint}):(app.tint=v,paintTint());
+ $('tint').oninput=e=>{window.gsap&&gsap.killTweensOf(app);app.tint=+e.target.value;paintTint()};
+ $('tint').onchange=e=>glide(Math.round(e.target.value));
+ chips('tints',['0%','35%','15%','5%'],i=>{glide(i);appear($('quote'))});
+ chips('colors',COLORS.map(c=>`<i class="inline-block w-3 h-3 rounded-full mr-2 ring-1 ring-white/60" style="background:${c[1]}!important"></i>${c[0]}`),i=>{app.color=i;update()});
+ $('chrome').onchange=$('ceramic').onchange=update;
+ update();paintTint();
+});
+
+safe(()=>{
+ const STEPS=[
+  ['Приёмка и замер','1–2 часа','Фото кузова и салона, толщиномер по каждой панели, смета. Работу начинаем после вашего «да».','Толщиномер, инспекционный свет','Протокол замеров и фиксированную цену.'],
+  ['Глубокая мойка','3–5 часов','Активная пена, две фазы, битум, металлические вкрапления, глина. Сушим воздухом.','Koch Chemie, глина, микрофибра','Чистый лак, готовый к коррекции.'],
+  ['Коррекция лака','1–3 дня','Тестовое пятно, абразив, финиш. Обезжириваем и меряем ещё раз.','Пасты Koch Chemie, круги','Цифры толщины до и после.'],
+  ['Защита','2–5 дней','Керамика: 4 часа под ИК-лампами. Плёнка: 200 мкм, кромки подворачиваем там, где позволяет деталь.','Gyeon, SunTek PPF','Договор с гарантией и памятку по мойке.']];
+ const step=i=>{
+  mark('tabs',i);const s=STEPS[i];$('bignum').textContent='0'+(i+1);
+  ['stepTitle','stepText','mat','warr'].forEach((id,k)=>$(id).textContent=s[[0,2,3,4][k]]);
+  appear('#step>*');
+ };
+ chips('tabs',STEPS.map((s,i)=>`<b class="block text-lg">0${i+1} · ${s[0]}</b><span>${s[1]}</span>`),step);
+ [...$('tabs').children].forEach(b=>b.classList.add('text-left','!px-6'));
+ step(0);
+});
+
+/* Цены и бронирование */
+safe(()=>{
+ const CLASSES=[['Купе / спорт',1],['Седан',1.1],['SUV',1.25]];
+ const SERVICES=[['Детейлинг-мойка',8500,'3–5 часов'],['Полировка + керамика',34000,'2–3 дня'],['Оклейка SunTek PPF',145000,'4–5 дней']];
+ const TIMES=['10:00','13:00','16:00','19:00'];
+ /* от 28 декабря это 29, 30 декабря, 3 и 4 января */
+ const DATES=[1,2,6,7].map((n,i)=>{const d=new Date();d.setDate(d.getDate()+n);
+  const day=d.toLocaleDateString('ru-RU',{day:'numeric',month:'long'});
+  return{day,label:`${i<2?['Завтра','Послезавтра'][i]:day}<small class="block">${i<2?day:d.toLocaleDateString('ru-RU',{weekday:'long'})}</small>`}});
+ const pick={classes:0,services:1,dates:0,times:0};
+ const price=()=>{const s=SERVICES[pick.services];return s[3]?s[1]:Math.round(s[1]*CLASSES[pick.classes][1]/100)*100};
+ const text=()=>`${CLASSES[pick.classes][0]}\n${SERVICES[pick.services][0]}\n${DATES[pick.dates].day}, ${TIMES[pick.times]}`;
+ function render(){
+  Object.keys(pick).forEach(k=>mark(k,pick[k]));
+  $('sumText').textContent=text();$('sumPrice').textContent=(SERVICES[pick.services][3]?'':'от ')+rub(price());
+  $('sumTime').textContent=`Машина у нас: ${SERVICES[pick.services][2]}`;
+ }
+ const choose=key=>i=>{pick[key]=i;render();appear($('sum'))};
+ const drawServices=()=>chips('services',SERVICES.map(s=>`<b class="block">${s[0]}</b><small>${s[3]?'':'от '}${rub(s[1])} · ${s[2]}</small>`),choose('services'));
+ chips('classes',CLASSES.map(c=>c[0]),choose('classes'));drawServices();
+ chips('dates',DATES.map(d=>d.label),choose('dates'));chips('times',TIMES,choose('times'));render();
+
+ ['Koch Chemie: пена, две фазы, диски, арки, салон.','Замер лака, коррекция, Gyeon под ИК-лампами.','SunTek 200 мкм на весь кузов. 5 лет по договору.'].forEach((d,i)=>{
+  const[n,p,time]=SERVICES[i],a=document.createElement('article');a.className='card rv flex flex-col gap-3';
+  a.innerHTML=`<h3 class="!text-xl">${n}</h3><p>${d}</p><div class="num mt-auto">от ${rub(p)}</div><p>${time}</p><a href="#book" class="chip text-center">Выбрать</a>`;
+  a.querySelector('a').onclick=()=>choose('services')(i);
+  $('planList').append(a);
+ });
+ $('reserve').onclick=()=>{
+  SERVICES[3]=[`Оклейка: ${studioName()}`,studioSum(),'4–5 дней',true];
+  pick.classes=0;pick.services=3;drawServices();render();go($('book'));
+ };
+ $('form').onsubmit=async e=>{
+  e.preventDefault();
+  const ticket=`${text()}\n${$('sumPrice').textContent} · ${SERVICES[pick.services][2]}\n${$('fName').value}, ${$('fPhone').value}`;
+  $('ticketNo').textContent='№ V-'+String(Date.now()).slice(-6);
+  $('ticket').textContent=ticket;
+  $('status').textContent=SEND_URL?'Отправляем…':'Демо-режим: заявка никуда не отправляется.';
+  $('modal').showModal();
+  if(!SEND_URL)return;
+  $('send').disabled=true;
+  try{
+   const r=await fetch(SEND_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({ticket})});
+   if(!r.ok)throw new Error(r.status);
+   $('status').textContent='Заявка у нас. Перезвоним и подтвердим время.';
+  }catch(err){console.error(err);$('status').textContent='Не отправилось. Попробуйте ещё раз или позвоните.'}
+  $('send').disabled=false;
+ };
+});
+
+/* Мойка по скроллу и появление карточек */
+safe(()=>{
+ gsap.registerPlugin(ScrollTrigger);
+ const state={p:0};
+ const tl=gsap.to(state,{p:1,ease:'none',scrollTrigger:{trigger:'#hero',start:'top top',end:'+=220%',pin:true,scrub:1},
+  onUpdate(){app.prog=state.p;$('stage').textContent=`Смыто ${Math.round(state.p*100)}%`}});
+ $('demo').onclick=()=>{const s=tl.scrollTrigger;scrollTo(0,s.start);scrollTween(s.end,8,'none')};
+ ScrollTrigger.batch('.rv',{start:'top 96%',once:true,onEnter:list=>gsap.from(list,{y:28,opacity:0,duration:.85,stagger:.1,ease:'power3.out',clearProps:'transform,opacity'})});
+ addEventListener('load',()=>ScrollTrigger.refresh());
+});
+
+setTimeout(()=>{if(!app.module)['heroView','studioView'].forEach(id=>$(id).insertAdjacentHTML('beforeend','<p class="msg">3D не загрузилось. Проверьте интернет и обновите страницу.</p>'))},20000);
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {DRACOLoader} from 'three/addons/loaders/DRACOLoader.js';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {Reflector} from 'three/addons/objects/Reflector.js';
+import {MeshSurfaceSampler} from 'three/addons/math/MeshSurfaceSampler.js';
+app.module=true;
+
+function note(id,text){const p=document.createElement('p');p.className='msg';p.textContent=text;$(id).append(p);return p}
+const loader=new GLTFLoader().setDRACOLoader(new DRACOLoader().setDecoderPath('https://www.gstatic.com/draco/versioned/decoders/1.5.6/'));
+
+function envMap(renderer){
+ const s=new THREE.Scene();
+ s.add(new THREE.Mesh(new THREE.BoxGeometry(20,10,20),new THREE.MeshBasicMaterial({color:0x2a2a30,side:THREE.BackSide})));
+ const panel=(w,h,x,y,z,color,k)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({color:new THREE.Color(color).multiplyScalar(k),side:THREE.DoubleSide}));m.position.set(x,y,z);m.lookAt(0,0,0);s.add(m)};
+ [-4,0,4].forEach(x=>panel(1.6,11,x,4.8,0,0xffffff,6));
+ panel(12,.5,-9.8,1.5,0,0xffffff,4);panel(12,.5,9.8,1.5,0,0xe2c99b,4);panel(7,.6,0,2,-9.8,0xffffff,3);
+ return new THREE.PMREMGenerator(renderer).fromScene(s,.02).texture;
+}
+function makeView(box){
+ const renderer=new THREE.WebGLRenderer({antialias:true});
+ renderer.setPixelRatio(Math.min(devicePixelRatio,1.75));
+ renderer.toneMapping=THREE.ACESFilmicToneMapping;
+ box.append(renderer.domElement);renderer.domElement.className='fill';
+ const scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(32,1.6,.1,100);
+ scene.background=new THREE.Color(0x101014);scene.fog=new THREE.Fog(0x101014,12,28);
+ scene.environment=envMap(renderer);
+ const floor=new THREE.Mesh(new THREE.CircleGeometry(20,64),new THREE.MeshBasicMaterial({color:0x141418,transparent:true,opacity:.84}));
+ floor.rotation.x=-Math.PI/2;floor.position.y=-.002;
+ const mirror=new Reflector(new THREE.CircleGeometry(20,64),{textureWidth:1024,textureHeight:1024,color:0x777777});
+ mirror.rotation.x=-Math.PI/2;mirror.position.y=-.006;scene.add(mirror,floor);
+ const white=new THREE.MeshBasicMaterial({color:0xffffff,toneMapped:false,fog:false});
+ const gold=new THREE.MeshBasicMaterial({color:0xe2c99b,toneMapped:false,fog:false});
+ for(let i=0;i<16;i++){
+  const a=i/16*Math.PI*2,m=new THREE.Mesh(new THREE.BoxGeometry(.05,3.2,.04),i%4?white:gold);
+  m.position.set(Math.sin(a)*11,1.8,Math.cos(a)*11);m.lookAt(0,1.8,0);scene.add(m);
+ }
+ [-2.4,0,2.4].forEach(x=>{const m=new THREE.Mesh(new THREE.BoxGeometry(1,.06,6),white);m.position.set(x,4.2,0);scene.add(m)});
+ const light=new THREE.DirectionalLight(0xffffff,1.4);light.position.set(-4,5,-3);scene.add(light);
+ const v={renderer,scene,camera,seen:true};
+ const size=()=>{const w=box.clientWidth||800,h=box.clientHeight||520;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()};
+ size();new ResizeObserver(size).observe(box);
+ new IntersectionObserver(e=>v.seen=e[e.length-1].isIntersecting).observe(box);
+ return v;
+}
+
+/* Пена: белый слой в шейдере и объёмные хлопья */
+const foamU={uFront:{value:-1},uW:{value:1},uSheen:{value:-1},uTime:{value:0}};
+function addFoam(mat){
+ mat.onBeforeCompile=s=>{
+  Object.assign(s.uniforms,foamU);
+  s.vertexShader='varying vec3 vW;\n'+s.vertexShader.replace('#include <project_vertex>','#include <project_vertex>\nvW=(modelMatrix*vec4(transformed,1.)).xyz;');
+  s.fragmentShader=`uniform float uFront,uW,uSheen,uTime;varying vec3 vW;
+  float hs(vec3 p){return fract(sin(dot(p,vec3(12.99,78.23,37.72)))*43758.55);}
+  float ns(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
+   return mix(mix(mix(hs(i),hs(i+vec3(1,0,0)),f.x),mix(hs(i+vec3(0,1,0)),hs(i+vec3(1,1,0)),f.x),f.y),
+    mix(mix(hs(i+vec3(0,0,1)),hs(i+vec3(1,0,1)),f.x),mix(hs(i+vec3(0,1,1)),hs(i+vec3(1,1,1)),f.x),f.y),f.z);}
+  `+s.fragmentShader.replace('#include <dithering_fragment>',`#include <dithering_fragment>
+   float sx=gl_FragCoord.x/uW;
+   float edge=sx+(ns(vW*7.+vec3(0.,uTime*2.,0.))-.5)*.055;
+   float cover=smoothstep(uFront-.006,uFront+.006,edge);
+   float puff=ns(vW*7.),drip=smoothstep(.5,.75,ns(vW*vec3(15.,1.3,15.)+vec3(0.,uTime*.35,0.)));
+   float foam=cover*mix(.95,1.,clamp(puff+drip,0.,1.));
+   vec3 fc=mix(vec3(.945,.96,.975),vec3(1.),smoothstep(.25,.65,puff));
+   fc+=step(.9,hs(floor(vW*60.)))*.05+drip*.04;
+   gl_FragColor.rgb=mix(gl_FragColor.rgb,min(fc,vec3(1.)),foam);
+   float wet=(1.-cover)*(1.-smoothstep(0.,.16,uFront-edge));
+   float streak=smoothstep(.55,.8,ns(vW*vec3(22.,2.,22.)+vec3(0.,uTime*2.5,0.)));
+   gl_FragColor.rgb+=wet*(streak*vec3(.22,.3,.38)+step(.965,hs(floor(vW*75.)))*.6);
+   gl_FragColor.rgb+=(1.-smoothstep(0.,.035,abs(edge-uFront+.012)))*.8;
+   gl_FragColor.rgb+=(1.-smoothstep(0.,.07,abs(sx+(vW.y-.6)*.12-uSheen)))*.5;
+   gl_FragColor.a=max(gl_FragColor.a,foam);`);
+ };
+}
+function flakes(car){
+ const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d');
+ for(let i=0;i<26;i++){
+  const a=rnd(0,6.28),d=rnd(0,19),r=rnd(5,11),px=32+Math.cos(a)*d,py=32+Math.sin(a)*d;
+  const g=x.createRadialGradient(px-r*.3,py-r*.3,1,px,py,r);
+  g.addColorStop(0,'#FFFFFF');g.addColorStop(.7,'#F8FAFC');g.addColorStop(1,'#E2E8F0');
+  x.fillStyle=g;x.beginPath();x.arc(px,py,r,0,7);x.fill();
+ }
+ const map=new THREE.CanvasTexture(c);map.colorSpace=THREE.SRGBColorSpace;
+ car.updateMatrixWorld(true);
+ const meshes=['body','glass'].map(n=>car.getObjectByName(n)).filter(o=>o&&o.isMesh);
+ const pos=[],p=new THREE.Vector3(),n=new THREE.Vector3(),nm=new THREE.Matrix3();
+ meshes.forEach((mesh,k)=>{
+  const sampler=new MeshSurfaceSampler(mesh).build();nm.getNormalMatrix(mesh.matrixWorld);
+  for(let i=0;i<(k?900:4200);i++){
+   sampler.sample(p,n);p.applyMatrix4(mesh.matrixWorld);n.applyMatrix3(nm).normalize();
+   p.addScaledVector(n,.018);pos.push(p.x,p.y,p.z);
+  }
+ });
+ const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));
+ const mat=new THREE.PointsMaterial({map,size:.085,alphaTest:.5,toneMapped:false});
+ mat.onBeforeCompile=s=>{
+  Object.assign(s.uniforms,foamU);
+  s.fragmentShader='uniform float uFront,uW;\n'+s.fragmentShader.replace('void main() {','void main() {\nif(gl_FragCoord.x/uW<uFront)discard;');
+ };
+ return new THREE.Points(geo,mat);
+}
+
+const waiting=['heroView','studioView'].map(id=>note(id,'Загружаем Ferrari…'));
+let ferrari=null,shadow=null;
+for(const root of['https://threejs.org/examples/models/gltf/','https://raw.githubusercontent.com/mrdoob/three.js/r160/examples/models/gltf/']){
+ try{
+  ferrari=(await loader.loadAsync(root+'ferrari.glb')).scene.children[0];
+  try{shadow=await new THREE.TextureLoader().loadAsync(root+'ferrari_ao.png')}catch(e){console.warn(e)}
+  break;
+ }catch(e){console.warn(e)}
+}
+waiting.forEach(p=>p.remove());
+
+function ferrariCar(){
+ if(!ferrari)throw new Error('Ferrari не загрузилась');
+ const model=ferrari.clone(true);
+ const parts={
+  body:new THREE.MeshPhysicalMaterial({color:0x7d0613,metalness:.6,roughness:.28,clearcoat:1,clearcoatRoughness:.03}),
+  glass:new THREE.MeshPhysicalMaterial({color:0x6f8794,metalness:.4,roughness:0,transparent:true,opacity:.22,depthWrite:false}),
+  rim:new THREE.MeshStandardMaterial({color:0xe5e8ec,metalness:1,roughness:.22})};
+ model.traverse(o=>{
+  if(!o.isMesh)return;
+  if(o.name==='body')o.material=parts.body;
+  else if(o.name==='glass')o.material=parts.glass;
+  else if(o.name.startsWith('rim_')||o.name==='trim')o.material=parts.rim;
+  else o.material=o.material.clone();
+ });
+ /* масштаб, затем центр и колёса на пол */
+ const holder=new THREE.Group();holder.add(model);
+ const box=new THREE.Box3().setFromObject(model);
+ holder.scale.setScalar(5.1/box.getSize(new THREE.Vector3()).length());
+ const c=box.getCenter(new THREE.Vector3());model.position.sub(new THREE.Vector3(c.x,box.min.y,c.z));
+ if(shadow){
+  const s=new THREE.Mesh(new THREE.PlaneGeometry(2.62,5.2),new THREE.MeshBasicMaterial({map:shadow,blending:THREE.MultiplyBlending,premultipliedAlpha:true,toneMapped:false,transparent:true,depthWrite:false}));
+  s.rotation.x=-Math.PI/2;s.position.y=.008;s.renderOrder=2;model.add(s);
+ }
+ return{holder,model,parts};
+}
+
+/* Студия оклейки */
+try{
+ const view=makeView($('studioView')),{holder,parts}=ferrariCar();
+ view.scene.add(holder);
+ view.camera.position.set(-4.3,1.65,3.3);
+ const controls=new OrbitControls(view.camera,view.renderer.domElement);
+ Object.assign(controls,{enableZoom:false,enablePan:false,enableDamping:true,minPolarAngle:.9,maxPolarAngle:1.5});
+ controls.target.set(0,.45,0);view.renderer.domElement.style.touchAction='pan-y';
+ /* на узком кадре отводим камеру, чтобы машина не обрезалась */
+ if(view.camera.aspect<1.4)view.camera.position.multiplyScalar(1.4/view.camera.aspect);
+ const to=(target,vars)=>window.gsap?gsap.to(target,{duration:.7,ease:'power2.inOut',overwrite:true,...vars}):Object.assign(target,vars);
+ const tone=(color,hex)=>{const c=new THREE.Color(hex);to(color,{r:c.r,g:c.g,b:c.b})};
+ app.apply=()=>{
+  const [,hex,metalness,roughness,clearcoat]=COLORS[app.color];
+  to(parts.body,{metalness,roughness,clearcoat});tone(parts.body.color,hex);
+  tone(parts.rim.color,$('chrome').checked?0x0b0b0d:0xe5e8ec);
+ };
+ const ca=new THREE.Color(),cb=new THREE.Color();
+ app.applyTint=()=>{
+  const i=Math.floor(app.tint),j=Math.min(3,i+1),t=app.tint-i;
+  parts.glass.opacity=TINTS[i][1]+(TINTS[j][1]-TINTS[i][1])*t;
+  parts.glass.color.copy(ca.set(TINTS[i][2]).lerp(cb.set(TINTS[j][2]),t));
+ };
+ app.apply();app.applyTint();
+ view.renderer.setAnimationLoop(()=>{if(view.seen){controls.update();view.renderer.render(view.scene,view.camera)}});
+}catch(e){console.error(e);note('studioView','3D-студия не запустилась. Обновите страницу.')}
+
+/* Мойка */
+try{
+ const view=makeView($('heroView')),{holder,model,parts}=ferrariCar();
+ parts.body.color.set(0x07070a);
+ view.scene.add(holder);
+ const bounds=new THREE.Box3().setFromObject(holder),corners=[];
+ for(const x of['min','max'])for(const y of['min','max'])for(const z of['min','max'])corners.push(new THREE.Vector3(bounds[x].x,bounds[y].y,bounds[z].z));
+ model.traverse(o=>{if(o.isMesh&&o.material.isMeshStandardMaterial)addFoam(o.material)});
+ try{view.scene.add(flakes(holder))}catch(e){console.error(e)}
+ const spray=$('spray'),ctx=spray.getContext('2d'),drops=[];
+ let shined=false,last=0;
+ view.renderer.setAnimationLoop(time=>{
+  if(!view.seen)return;
+  const dt=Math.min(.05,(time-last)/1000||.016);last=time;
+  const p=app.prog,cam=view.camera,dist=6.2*Math.max(1,1.45/cam.aspect),a=-2.15+p*.75;
+  cam.position.set(Math.sin(a)*dist,1.4,Math.cos(a)*dist);cam.lookAt(0,0,0);cam.updateMatrixWorld();
+  const xs=corners.map(c=>(c.clone().project(cam).x+1)/2);
+  const x0=Math.min(...xs),x1=Math.max(...xs),front=x0-.04+(x1-x0+.08)*p;
+  foamU.uFront.value=p<.003?-1:p>.995?2:front;
+  foamU.uW.value=view.renderer.domElement.width;foamU.uTime.value=time/1000;
+  if(window.gsap){
+   if(p>.995&&!shined){shined=true;gsap.fromTo(foamU.uSheen,{value:x0-.1},{value:x1+.1,duration:1.5,ease:'power2.inOut'})}
+   if(p<.95)shined=false;
+  }
+  view.renderer.render(view.scene,cam);
+
+  const W=spray.clientWidth,H=spray.clientHeight;
+  if(spray.width!==W||spray.height!==H){spray.width=W;spray.height=H}
+  ctx.clearRect(0,0,W,H);
+  const screenY=h=>(1-new THREE.Vector3(0,h,0).project(cam).y)/2*H;
+  ctx.fillStyle='#fff';
+  for(let i=0;i<46;i++){
+   const x=x0+(x1-x0)*(.1+.8*((i*.618)%1));
+   if(p>.995||(p>.003&&x<front))continue;
+   const age=(time/1400+i*.37)%1;
+   ctx.globalAlpha=1-age;ctx.beginPath();ctx.ellipse(x*W,screenY(.3)+age*age*70,2+i%3,4+i%4+age*4,0,0,7);ctx.fill();
+  }
+  ctx.globalAlpha=1;
+  const y=screenY(.65)+Math.sin(time/230)*H*.09,fx=front*W,ox=Math.max(20,fx-W*.24),oy=y-H*.27;
+  if(p>.003&&p<.995){
+   const fan=ctx.createLinearGradient(ox,oy,fx,y);
+   fan.addColorStop(0,'rgba(235,248,255,.95)');fan.addColorStop(1,'rgba(150,205,255,.25)');
+   ctx.fillStyle=fan;ctx.beginPath();ctx.moveTo(ox,oy);ctx.lineTo(fx+28,y-75);ctx.quadraticCurveTo(fx+8,y,fx-28,y+75);ctx.closePath();ctx.fill();
+   ctx.lineWidth=1.3;
+   for(let i=0;i<90;i++){
+    const s=rnd(-1,1),t0=rnd(0,.85),t1=t0+rnd(.04,.15),ex=fx-s*28,ey=y+s*75;
+    ctx.strokeStyle=`rgba(255,255,255,${rnd(.3,.9)})`;
+    ctx.beginPath();ctx.moveTo(ox+(ex-ox)*t0,oy+(ey-oy)*t0);ctx.lineTo(ox+(ex-ox)*t1,oy+(ey-oy)*t1);ctx.stroke();
+   }
+   ctx.save();ctx.translate(ox,oy);ctx.rotate(Math.atan2(y-oy,fx-ox));
+   ctx.fillStyle='#1b1b20';ctx.fillRect(-90,-7,80,14);ctx.fillStyle='#E2C99B';ctx.fillRect(-14,-9,16,18);ctx.restore();
+   const glow=ctx.createRadialGradient(fx,y,0,fx,y,120);
+   glow.addColorStop(0,'rgba(255,255,255,.95)');glow.addColorStop(1,'rgba(200,230,255,0)');
+   ctx.fillStyle=glow;ctx.fillRect(fx-120,y-120,240,240);
+   for(let i=0;i<14&&drops.length<600;i++){
+    const ang=rnd(0,6.28),v=rnd(90,420);
+    drops.push({x:fx,y:y+rnd(-55,55),vx:Math.cos(ang)*v+80,vy:Math.sin(ang)*v-120,life:1,r:rnd(.8,2.8)});
+   }
+  }
+  for(let i=drops.length-1;i>=0;i--){
+   const d=drops[i];d.life-=dt*1.4;
+   if(d.life<=0){drops.splice(i,1);continue}
+   d.vy+=700*dt;d.x+=d.vx*dt;d.y+=d.vy*dt;
+   ctx.strokeStyle=`rgba(235,248,255,${d.life})`;ctx.lineWidth=d.r;ctx.lineCap='round';
+   ctx.beginPath();ctx.moveTo(d.x,d.y);ctx.lineTo(d.x-d.vx*.018,d.y-d.vy*.018);ctx.stroke();
+  }
+ });
+}catch(e){console.error(e);note('heroView','Ferrari не загрузилась. Обновите страницу.')}
+</script>
+</body>
+</html>
